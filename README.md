@@ -407,3 +407,7 @@ Pull requests and issues are welcome. Please open an issue before submitting a l
 ## License
 
 MIT
+
+### Poll schedule diagnostics
+
+The account's last successful update sensor exposes `poll_paused` and `poll_interval_seconds`. The interval follows the coordinator, including changes in overnight cadence. A paused account publishes a null interval. The timestamp continues to represent the last successful retrieval.
