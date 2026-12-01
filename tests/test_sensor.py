@@ -8,7 +8,7 @@ shape directly — bypassing the coordinator's raw-to-normalised
 transformation tested in ``test_coordinator.py``.
 """
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from unittest.mock import MagicMock, patch
 
 from homeassistant.helpers import entity_registry as er
@@ -514,8 +514,26 @@ def test_last_update_sensor_reports_coordinator_timestamp():
     coordinator = _make_coordinator(None)
     moment = datetime(2026, 6, 30, 12, 0, tzinfo=UTC)
     coordinator.last_success_time = moment
-    sensor = DpdLastUpdateSensor(coordinator, _make_entry())
+    entry = _make_entry()
+    entry.pref_disable_polling = False
+    coordinator.update_interval = timedelta(minutes=31)
+    sensor = DpdLastUpdateSensor(coordinator, entry)
     assert sensor.native_value == moment
+    assert sensor.extra_state_attributes == {
+        "poll_paused": False,
+        "poll_interval_seconds": 1860,
+    }
+    entry.pref_disable_polling = True
+    assert sensor.extra_state_attributes == {
+        "poll_paused": True,
+        "poll_interval_seconds": None,
+    }
+    entry.pref_disable_polling = False
+    coordinator.update_interval = None
+    assert sensor.extra_state_attributes == {
+        "poll_paused": True,
+        "poll_interval_seconds": None,
+    }
 
 
 def test_last_update_sensor_none_before_first_success():
