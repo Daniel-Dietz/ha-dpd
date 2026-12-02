@@ -1,9 +1,11 @@
 # DPD & BRT Italy — Parcel Tracker
 
+<!-- ha-marketplace:exclude-start -->
 [![Release](https://img.shields.io/github/v/release/ha-parcel-integrations/ha-dpd.svg)](https://github.com/ha-parcel-integrations/ha-dpd/releases)
 [![Downloads](https://img.shields.io/github/downloads/ha-parcel-integrations/ha-dpd/total.svg)](https://github.com/ha-parcel-integrations/ha-dpd/releases)
 [![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://hacs.xyz)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+<!-- ha-marketplace:exclude-end -->
 
 > 📦 Part of [**ha-parcel-integrations**](https://ha-parcel-integrations.github.io/), a family of package-tracking integrations for Home Assistant that all publish the same parcel format, statuses and events, so they plug into cross-carrier automations and the optional [Parcel Aggregator](https://github.com/ha-parcel-integrations/ha-parcel-aggregator). Browse the other carriers on the website.
 >
@@ -52,6 +54,7 @@ this integration answers to both names there.
 
 - A DPD account (the same credentials you use in the myDPD mobile app). For Germany, a myDPD account with an e-mail address and password; accounts that only sign in with Apple, Google, Facebook or netID are not supported.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -69,6 +72,7 @@ Or click the button below to open it directly in the Marketplace:
 
 1. Copy the `dpd` folder into your `config/custom_components/` directory
 2. Restart Home Assistant
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -240,6 +244,10 @@ Every parcel exposed on a sensor attribute uses a carrier-agnostic shape:
 | `history` | list \| null | Ordered status timeline (oldest → newest), each entry `{timestamp, status, raw_status}`, capped to the most recent 20. `null` unless the **Parcel history** option is enabled — see [Options](#options). |
 | `raw` | dict | The original DPD API payload (for the other boxes of a multi-box shipment: the parcel-list fields, taken from their own detail) |
 
+### Next expected update
+
+The diagnostic **Next expected update** timestamp estimates the next automatic refresh from the last successful retrieval and the current coordinator interval, including dynamic and overnight intervals. It is unknown before the first successful retrieval or when automatic polling is suspended. The `poll_paused` attribute distinguishes intentional suspension from an unknown estimate. A failed coordinator update makes the sensor unavailable. Scheduling delays, jitter and rate-limit retries may change the actual refresh time; consumers should allow a small grace period. The existing Last successful update sensor remains unchanged.
+
 ## Parcel status reference
 
 `status` on every parcel is one of the canonical `ParcelStatus` values
@@ -261,8 +269,8 @@ users.
 For Germany the status follows the furthest of the five daily steps DPD lists
 for the parcel (data handed over is `registered`, on the road and at the depot
 are `in_transit`, in delivery is `out_for_delivery`, delivered is `delivered`).
-Where DPD shows no steps, a list line reading "Auftragsdaten übermittelt" or
-"Unterwegs" decides, and "Unterwegs" also counts while only the first step is
+Where DPD shows no steps, a list line reading "Auftragsdaten übermittelt",
+"Unterwegs" or "In Zustellung" (with or without a day after it) decides, and "Unterwegs" also counts while only the first step is
 filled in.
 A parcel on its way back to the sender is `returning` even once it is delivered
 back to them, so it never fires the delivered event.
