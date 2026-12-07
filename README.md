@@ -9,6 +9,8 @@
 >
 > 💬 Questions or feedback? Join the discussion on the [Home Assistant community](https://community.home-assistant.io/t/packages-postnl-dhl-nl-dpd-and-gls-parcel-integration/112433/).
 
+This is the [Daniel-Dietz integration branch](https://github.com/Daniel-Dietz/ha-dpd) of [ha-parcel-integrations/ha-dpd](https://github.com/ha-parcel-integrations/ha-dpd). Fork-specific documentation and issue reports use this repository; upstream release badges and attribution retain their original provenance.
+
 A custom Home Assistant integration that tracks your DPD shipments — including
 shipments handled through **BRT**, DPD's brand name in Italy. Same operator,
 same myDPD backend; BRT is just DPD's public identity in that one country, so
@@ -407,3 +409,7 @@ Pull requests and issues are welcome. Please open an issue before submitting a l
 ## License
 
 MIT
+
+### Poll schedule diagnostics
+
+The diagnostic **Next expected update** sensor estimates the next automatic refresh from the last successful retrieval and the current coordinator interval. It follows dynamic schedules (including overnight quiet hours) and is unknown before the first successful retrieval or when automatic polling is suspended. The `poll_paused` attribute distinguishes intentional suspension from an unknown estimate. The sensor is unavailable when the coordinator reports a failed update. The estimate does not include every scheduling delay or rate-limit retry; allow a small grace period. The existing Last successful update sensor remains unchanged.
