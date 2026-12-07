@@ -1,5 +1,7 @@
 # Working in this repository
 
+Fork support metadata uses Daniel-Dietz/ha-dpd for documentation and issue_tracker. Preserve upstream attribution; fork support URLs do not change carrier authentication, polling, or parcel behavior.
+
 Home Assistant custom integration for DPD parcel tracking. Distributed via HACS;
 not part of HA core. **Silver** quality tier, minimum HA `2025.12.0`. No DTO layer.
 

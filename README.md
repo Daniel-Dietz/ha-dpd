@@ -9,6 +9,8 @@
 >
 > 💬 Questions or feedback? Join the discussion on the [Home Assistant community](https://community.home-assistant.io/t/packages-postnl-dhl-nl-dpd-and-gls-parcel-integration/112433/).
 
+This is the [Daniel-Dietz integration branch](https://github.com/Daniel-Dietz/ha-dpd) of [ha-parcel-integrations/ha-dpd](https://github.com/ha-parcel-integrations/ha-dpd). Fork-specific documentation and issue reports use this repository; upstream release badges and attribution retain their original provenance.
+
 A custom Home Assistant integration that tracks your DPD shipments — including
 shipments handled through **BRT**, DPD's brand name in Italy. Same operator,
 same myDPD backend; BRT is just DPD's public identity in that one country, so
