@@ -6,11 +6,11 @@
     "@peter-mdf"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/ha-parcel-integrations/ha-dpd",
+  "documentation": "https://github.com/Daniel-Dietz/ha-dpd",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/ha-parcel-integrations/ha-dpd/issues",
+  "issue_tracker": "https://github.com/Daniel-Dietz/ha-dpd/issues",
   "quality_scale": "silver",
   "requirements": [],
-  "version": "3.0.1"
+  "version": "3.1.0b1"
 }
