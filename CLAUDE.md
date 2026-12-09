@@ -130,8 +130,9 @@ are in `carrier-research/dpd/`, not here. The tripwires:
   `placeholder` is deliberately not read — a pristine form carries a hint
   there, which would reauth every unexplained re-render.
 - **Dated milestones decide the status, the icon number is a DPD code and never
-  overrides them, and `retour` beats delivered.** Two whole list sentences are
-  matched exactly: "Auftragsdaten übermittelt" and "Unterwegs" decide a row with
+  overrides them, and `retour` beats delivered.** Three whole list sentences are
+  matched exactly (a trailing " - dd.mm.yyyy" is ignored): "Auftragsdaten
+  übermittelt", "Unterwegs" and "In Zustellung" decide a row with
   no milestone, and "Unterwegs" also moves one past `Start`. Don't widen that to
   substrings. A panel with *no* milestone
   control at all is a different panel — warn once per tab, don't warn five
@@ -283,6 +284,18 @@ answer, which carries both parties' addresses and phone numbers.
   `translation_key` + placeholders).
 - **Shipped (2026-08-20)**: `pickup_point` — see *Status and pickup point* in
   [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
+## Next expected update diagnostic
+
+The per-config-entry timestamp sensor `next_update` has diagnostic entity
+category and estimates the next automatic update as the last successful
+retrieval plus the current coordinator interval. The existing `last_update`
+entity remains unchanged. An unknown estimate is distinct from a failed
+coordinator update (unavailable). `poll_paused` is true only when automatic
+polling is disabled or the coordinator has no update interval; the overnight
+quiet window is not a pause. The timestamp is an estimate, not the exact
+scheduler deadline, and consumers should allow for scheduling delays and
+backoff. Do not treat a forecast alone as proof of successful retrieval.
 
 ## Running tests
 
